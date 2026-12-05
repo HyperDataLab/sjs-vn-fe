@@ -69,6 +69,7 @@ _ops/
 # Environment
 .env.*
 !.env.example
+!.env.production
 # OS metadata
 
 # BEGIN: claude-runtime-temp (managed by repo-harness)
@@ -196,3 +197,7 @@ trending-score-diff-results.md
 .mcp.json
 *storybook.log
 storybook-static
+
+# Wrangler local state
+.wrangler/
+.dev.vars

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // vn.hyperdatalab.org: Vite single-page app served as Cloudflare Workers static assets.
+  "name": "hyperdatalab-vn",
+  "compatibility_date": "2026-11-11",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "vn.hyperdatalab.org", "custom_domain": true }
+  ]
+}
