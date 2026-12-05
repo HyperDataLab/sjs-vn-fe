@@ -17,7 +17,7 @@
     "test:scripts": "npm run test:sso-session && npm run test:auth-identity && npm run test:bookmark-session && npm run test:auth-refresh && npm run test:in-app-browser && npm run test:orcid-scan && npm run test:paper-vn-analysis && npm run test:scientific-math",
     "test:unit": "vitest run --config vitest.config.js",
     "test": "vitest run --config vitest.config.js && npm run test:scripts",
-    "preview": "vite preview --port $PORT --host",
+    "preview": "npm run build && wrangler dev",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "check:brain-manifest": "repo-harness run check-brain-manifest",
@@ -28,7 +28,8 @@
     "check:task-workflow": "repo-harness run check-task-workflow --strict",
     "sync:brain-docs": "repo-harness run sync-brain-docs --all",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@react-oauth/google": "0.13.5",
@@ -74,7 +75,8 @@
     "prop-types": "latest",
     "storybook": "^10.6.0",
     "vite": "^8.0.12",
-    "vitest": "latest"
+    "vitest": "latest",
+    "wrangler": "^4.171.0"
   },
   "msw": {
     "workerDirectory": [
